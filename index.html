@@ -386,6 +386,56 @@
         .lang-btn:hover { background: rgba(56,189,248,.12); }
         @media (max-width: 768px) { .lang-btn { font-size: 1rem; padding: 6px 18px; } }
 
+        /* --- CARROSSEL DE PROJETOS --- */
+        .carousel {
+            position: relative; border-radius: 15px; overflow: hidden;
+            margin-bottom: 20px; border: 1px solid var(--border-color);
+            aspect-ratio: 16/10; background: #0b1120;
+        }
+        .carousel-track {
+            display: flex; height: 100%;
+            overflow-x: auto; scroll-snap-type: x mandatory;
+            scroll-behavior: smooth; scrollbar-width: none;
+        }
+        .carousel-track::-webkit-scrollbar { display: none; }
+        .carousel-slide {
+            flex: 0 0 100%; height: 100%; scroll-snap-align: start;
+            position: relative;
+        }
+        .carousel-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .carousel-slide figcaption {
+            position: absolute; left: 12px; bottom: 12px;
+            background: rgba(3,7,18,.7); backdrop-filter: blur(8px);
+            border: 1px solid var(--border-color); border-radius: 100px;
+            padding: 3px 12px; font-size: .72rem; font-weight: 600; color: var(--text-main);
+        }
+        .carousel-slide.img-placeholder { flex-direction: column; gap: 10px; }
+        .carousel-slide.img-placeholder span { font-size: .8rem; font-weight: 600; color: var(--text-dim); }
+        .carousel-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 34px; height: 34px; border-radius: 50%;
+            background: rgba(3,7,18,.6); border: 1px solid rgba(255,255,255,.15);
+            color: var(--primary); cursor: pointer; z-index: 3;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: opacity .3s, background .3s;
+        }
+        .carousel:hover .carousel-btn, .carousel:focus-within .carousel-btn { opacity: 1; }
+        .carousel-btn:hover { background: rgba(56,189,248,.25); }
+        .carousel-btn.prev { left: 10px; } .carousel-btn.next { right: 10px; }
+        .carousel-dots {
+            position: absolute; right: 12px; bottom: 14px; z-index: 3;
+            display: flex; gap: 6px;
+        }
+        .carousel-dots button {
+            width: 7px; height: 7px; border-radius: 100px; border: none; padding: 0;
+            background: rgba(255,255,255,.35); cursor: pointer; transition: .3s;
+        }
+        .carousel-dots button.active { width: 20px; background: var(--primary); }
+        @media (hover: none) { .carousel-btn { opacity: 1; } }
+
+        .card-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; }
+        .tag.tag-status { color: var(--primary); border-color: rgba(56,189,248,.3); }
+
         footer {
             padding: 50px; text-align: center;
             border-top: 1px solid var(--border-color);
@@ -433,8 +483,8 @@
             <div class="card" data-aos="fade-up">
                 <div class="card-icon"><i class="fas fa-handshake"></i></div>
                 <h3>PCI – Projetos Consultoria Integrada</h3>
-                <p style="color:var(--primary); font-size: 0.9rem; font-weight: 600;">Empresa Júnior do CEUB | ATUAL</p>
-                <p style="color:var(--text-dim); margin-top: 10px;">Atualmente atuo na PCI, empresa júnior do Centro Universitário de Brasília (CEUB), unindo a formação em Engenharia da Computação à prática de projetos e consultoria.</p>
+                <p style="color:var(--primary); font-size: 0.9rem; font-weight: 600;">Empresa Júnior do CEUB | Trainee</p>
+                <p style="color:var(--text-dim); margin-top: 10px;">Atuei como trainee na PCI, empresa júnior do Centro Universitário de Brasília (CEUB), unindo a formação em Engenharia da Computação à prática de projetos e consultoria.</p>
                 <div class="tag-container">
                     <span class="tag">Empresa Júnior</span> <span class="tag">Consultoria</span> <span class="tag">Trabalho em equipe</span>
                 </div>
@@ -500,15 +550,80 @@
     <section id="projetos">
         <h2 class="section-title" data-aos="fade-right"><span>03.</span> Projetos Engenharia e Dev</h2>
         <div class="grid">
+            <!-- Aerofólio ativo -->
             <div class="card" data-aos="fade-up">
-                <img src="https://lh3.googleusercontent.com/u/0/d/1WQJ47vLVdUrNP12K7gEUEKmkc6yZVU1l" class="img-projeto">
-                <h3>Direct Drive DIY</h3>
-                <p style="color:var(--text-dim);">Fui responsável pela parte de hardware: montagem e integração dos componentes eletrônicos e mecânicos de um volante de alto torque para simulação, usando Arduino e motores de hoverboard.</p>
+                <div class="carousel">
+                    <div class="carousel-track">
+                        <figure class="carousel-slide"><img src="assets/projetos/aerofolio-1.jpg" alt="Asa elevada a 100 km/h" loading="lazy"><figcaption>Asa elevada a 100 km/h</figcaption></figure>
+                        <figure class="carousel-slide"><img src="assets/projetos/aerofolio-2.jpg" alt="Fluxo de ar no carro inteiro" loading="lazy"><figcaption>Fluxo de ar no carro inteiro</figcaption></figure>
+                        <figure class="carousel-slide"><img src="assets/projetos/aerofolio-3.jpg" alt="Mecanismo em raio-X" loading="lazy"><figcaption>Mecanismo em raio-X</figcaption></figure>
+                        <figure class="carousel-slide"><img src="assets/projetos/aerofolio-4.jpg" alt="Vista explodida do mecanismo" loading="lazy"><figcaption>Vista explodida do mecanismo</figcaption></figure>
+                    </div>
+                    <button class="carousel-btn prev" type="button" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
+                    <button class="carousel-btn next" type="button" aria-label="Próxima"><i class="fas fa-chevron-right"></i></button>
+                    <div class="carousel-dots"></div>
+                </div>
+                <h3>Aerofólio Ativo · Golf</h3>
+                <p style="color:var(--text-dim);">Aerofólio estilo GT para um VW Golf 2011 que sobe sozinho conforme a velocidade, controlado por um ESP32 com GPS. Modelei e simulei em 3D cinco versões do mecanismo, com modos AUTO, MANUAL, DRS e airbrake, cálculo de downforce, arrasto e força nos atuadores.</p>
+                <div class="card-links"><a href="https://github.com/thuts071/aerofolio-ativo-golf" target="_blank" rel="noopener" class="inline-link">Ver no GitHub</a></div>
                 <div class="tag-container">
-                    <span class="tag">Hardware</span> <span class="tag">Arduino</span> <span class="tag">Eletrônica</span>
+                    <span class="tag tag-status">Em desenvolvimento</span> <span class="tag">ESP32</span> <span class="tag">Modelagem 3D</span> <span class="tag">Aerodinâmica</span> <span class="tag">Mecanismos</span>
                 </div>
             </div>
 
+            <!-- Identificador de radar -->
+            <div class="card" data-aos="fade-up" data-aos-delay="100">
+                <div class="carousel">
+                    <div class="carousel-track">
+                        <figure class="carousel-slide"><img src="assets/projetos/radar-1.jpg" alt="Aparelho montado no suporte" loading="lazy"><figcaption>Aparelho montado no suporte</figcaption></figure>
+                        <figure class="carousel-slide"><img src="assets/projetos/radar-2.jpg" alt="Raio-X dos componentes" loading="lazy"><figcaption>Raio-X dos componentes</figcaption></figure>
+                        <figure class="carousel-slide"><img src="assets/projetos/radar-3.jpg" alt="Vista explodida" loading="lazy"><figcaption>Vista explodida</figcaption></figure>
+                        <figure class="carousel-slide"><img src="assets/projetos/radar-4.jpg" alt="Corte da carcaça" loading="lazy"><figcaption>Corte da carcaça</figcaption></figure>
+                    </div>
+                    <button class="carousel-btn prev" type="button" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
+                    <button class="carousel-btn next" type="button" aria-label="Próxima"><i class="fas fa-chevron-right"></i></button>
+                    <div class="carousel-dots"></div>
+                </div>
+                <h3>Identificador de Radar</h3>
+                <p style="color:var(--text-dim);">Dispositivo de painel com ESP32-C3, GPS e tela redonda que avisa a aproximação de radares de velocidade usando um banco de dados abertos (ANTT e OpenStreetMap), mostra o limite da via e bipa cada vez mais rápido acima do limite. Carcaça e suporte articulado modelados em 3D para impressão.</p>
+                <div class="card-links"><a href="https://github.com/thuts071/identificador-radar" target="_blank" rel="noopener" class="inline-link">Ver no GitHub</a></div>
+                <div class="tag-container">
+                    <span class="tag tag-status">Em desenvolvimento</span> <span class="tag">ESP32-C3</span> <span class="tag">GPS</span> <span class="tag">Sistemas Embarcados</span> <span class="tag">Impressão 3D</span>
+                </div>
+            </div>
+
+            <!-- Direct Drive DIY: troque os slides com câmera pelas fotos do volante -->
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+                <div class="carousel">
+                    <div class="carousel-track">
+                        <figure class="carousel-slide"><img src="https://lh3.googleusercontent.com/u/0/d/1WQJ47vLVdUrNP12K7gEUEKmkc6yZVU1l" alt="Volante Direct Drive" loading="lazy"><figcaption>Volante Direct Drive</figcaption></figure>
+                        <div class="carousel-slide img-placeholder"><i class="fas fa-camera"></i><span>Foto em breve</span></div>
+                        <div class="carousel-slide img-placeholder"><i class="fas fa-camera"></i><span>Foto em breve</span></div>
+                    </div>
+                    <button class="carousel-btn prev" type="button" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
+                    <button class="carousel-btn next" type="button" aria-label="Próxima"><i class="fas fa-chevron-right"></i></button>
+                    <div class="carousel-dots"></div>
+                </div>
+                <h3>Direct Drive DIY</h3>
+                <p style="color:var(--text-dim);">Fui responsável pela parte de hardware: montagem e integração dos componentes eletrônicos e mecânicos de um volante de alto torque para simulação, usando Arduino e motores de hoverboard.</p>
+                <div class="card-links"><a href="https://github.com/thuts071/volante-direct-drive-diy" target="_blank" rel="noopener" class="inline-link">Ver no GitHub</a></div>
+                <div class="tag-container">
+                    <span class="tag">Hardware</span> <span class="tag">Arduino</span> <span class="tag">Eletrônica</span> <span class="tag">Force Feedback</span>
+                </div>
+            </div>
+
+            <!-- Clínica médica -->
+            <div class="card" data-aos="fade-up">
+                <img src="assets/projetos/clinica-inicio.jpg" class="img-projeto" alt="Tela inicial do Sistema de Clínica Médica" style="height: auto; aspect-ratio: 16/10; object-fit: contain; background: #f4f4f8;">
+                <h3>Sistema de Clínica Médica</h3>
+                <p style="color:var(--text-dim);">Sistema web em Java para gerenciar pacientes, médicos e enfermeiros, agenda de consultas e folha de pagamento, com API REST em Javalin e dados salvos em SQLite. Desenvolvido na disciplina de Programação Orientada a Objetos do CEUB, aplicando classe abstrata, herança, polimorfismo, exceções personalizadas e padrão DAO.</p>
+                <div class="card-links"><a href="https://github.com/thuts071/sistema-clinica-medica" target="_blank" rel="noopener" class="inline-link">Ver no GitHub</a></div>
+                <div class="tag-container">
+                    <span class="tag">Java</span> <span class="tag">Javalin</span> <span class="tag">SQLite</span> <span class="tag">API REST</span> <span class="tag">POO</span>
+                </div>
+            </div>
+
+            <!-- Locação de veículos -->
             <div class="card" data-aos="fade-up" data-aos-delay="100">
                 <div class="img-projeto img-placeholder"><i class="fas fa-car-side"></i></div>
                 <h3>Sistema de Locação de Veículos</h3>
@@ -694,13 +809,45 @@ navLinks.forEach(link => {
     });
 });
 
+// Carrossel dos projetos (setas, bolinhas, arrastar no celular e troca automática)
+document.querySelectorAll('.carousel').forEach(car => {
+    const track = car.querySelector('.carousel-track');
+    const slides = [...track.children];
+    const dotsBox = car.querySelector('.carousel-dots');
+    const dots = slides.map((_, i) => {
+        const d = document.createElement('button');
+        d.type = 'button';
+        d.setAttribute('aria-label', 'Imagem ' + (i + 1));
+        d.addEventListener('click', () => go(i));
+        dotsBox.appendChild(d);
+        return d;
+    });
+    const current = () => Math.round(track.scrollLeft / track.clientWidth);
+    function go(i) {
+        const n = (i + slides.length) % slides.length;
+        track.scrollTo({ left: n * track.clientWidth, behavior: 'smooth' });
+    }
+    function update() { const c = current(); dots.forEach((d, i) => d.classList.toggle('active', i === c)); }
+    car.querySelector('.prev').addEventListener('click', () => go(current() - 1));
+    car.querySelector('.next').addEventListener('click', () => go(current() + 1));
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    update();
+    let timer;
+    const start = () => { clearInterval(timer); timer = setInterval(() => go(current() + 1), 4500); };
+    const stop = () => clearInterval(timer);
+    car.addEventListener('mouseenter', stop);
+    car.addEventListener('mouseleave', start);
+    track.addEventListener('touchstart', stop, { passive: true });
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) start();
+});
+
 // Idioma PT/EN: troca os textos pelo mapa abaixo (PT -> EN)
 const I18N = {
  'Carreira':'Career','Currículo':'Resume','Projetos':'Projects','Visuais':'Visuals','Escotismo':'Scouting',
  'Disponível para novos projetos':'Available for new projects','Engenharia':'Engineering',
  'Experiências':'Experience','Projetos Dev':'Dev Projects','Artes Visuais':'Visual Arts','Internacional':'International',
- 'Empresa Júnior do CEUB | ATUAL':'CEUB Junior Enterprise | CURRENT',
- 'Atualmente atuo na PCI, empresa júnior do Centro Universitário de Brasília (CEUB), unindo a formação em Engenharia da Computação à prática de projetos e consultoria.':'I currently work at PCI, the junior enterprise of Centro Universitário de Brasília (CEUB), combining my Computer Engineering studies with hands-on project and consulting work.',
+ 'Empresa Júnior do CEUB | Trainee':'CEUB Junior Enterprise | Trainee',
+ 'Atuei como trainee na PCI, empresa júnior do Centro Universitário de Brasília (CEUB), unindo a formação em Engenharia da Computação à prática de projetos e consultoria.':'I worked as a trainee at PCI, the junior enterprise of Centro Universitário de Brasília (CEUB), combining my Computer Engineering studies with hands-on project and consulting work.',
  'Empresa Júnior':'Junior Enterprise','Consultoria':'Consulting','Trabalho em equipe':'Teamwork',
  'Aprendiz Administrativo':'Administrative Apprentice',
  'Gestão de licitações e processos complexos utilizando ProTheus e Excel avançado.':'Management of public bids and complex processes using ProTheus and advanced Excel.',
@@ -715,6 +862,21 @@ const I18N = {
  'Sistema de Locação de Veículos':'Vehicle Rental System',
  'Sistema em Java para gestão de frota e locação de veículos, desenvolvido na disciplina de Programação Orientada a Objetos do CEUB. Aplica classes abstratas, herança e polimorfismo na modelagem de Veículo, Carro de Passeio, Caminhão, Cliente e Locadora. Código aberto no GitHub.':'Java system for fleet management and vehicle rental, built for the Object-Oriented Programming course at CEUB. Applies abstract classes, inheritance and polymorphism to model Vehicle, Passenger Car, Truck, Customer and Rental Company. Open source on GitHub.',
  'Ver no GitHub':'View on GitHub',
+ 'Projetos Engenharia e Dev':'Engineering & Dev Projects',
+ 'Aerofólio Ativo · Golf':'Active Rear Wing · Golf',
+ 'Aerofólio estilo GT para um VW Golf 2011 que sobe sozinho conforme a velocidade, controlado por um ESP32 com GPS. Modelei e simulei em 3D cinco versões do mecanismo, com modos AUTO, MANUAL, DRS e airbrake, cálculo de downforce, arrasto e força nos atuadores.':'GT-style rear wing for a 2011 VW Golf that rises automatically with speed, controlled by an ESP32 with GPS. I modeled and simulated five versions of the mechanism in 3D, with AUTO, MANUAL, DRS and airbrake modes and downforce, drag and actuator-load calculations.',
+ 'Asa elevada a 100 km/h':'Wing raised at 100 km/h','Fluxo de ar no carro inteiro':'Airflow over the whole car',
+ 'Mecanismo em raio-X':'Mechanism in X-ray view','Vista explodida do mecanismo':'Exploded view of the mechanism',
+ 'Em desenvolvimento':'In progress','Modelagem 3D':'3D Modeling','Aerodinâmica':'Aerodynamics','Mecanismos':'Mechanisms',
+ 'Identificador de Radar':'Speed Camera Alert',
+ 'Dispositivo de painel com ESP32-C3, GPS e tela redonda que avisa a aproximação de radares de velocidade usando um banco de dados abertos (ANTT e OpenStreetMap), mostra o limite da via e bipa cada vez mais rápido acima do limite. Carcaça e suporte articulado modelados em 3D para impressão.':'Dashboard device with an ESP32-C3, GPS and a round display that warns when approaching speed cameras using an open-data database (ANTT and OpenStreetMap), shows the speed limit and beeps faster when over it. Housing and articulated mount modeled in 3D for printing.',
+ 'Aparelho montado no suporte':'Device on its mount','Raio-X dos componentes':'X-ray view of the components',
+ 'Vista explodida':'Exploded view','Corte da carcaça':'Housing cross-section',
+ 'Sistemas Embarcados':'Embedded Systems','Impressão 3D':'3D Printing',
+ 'Volante Direct Drive':'Direct Drive Wheel','Foto em breve':'Photo coming soon',
+ 'Sistema de Clínica Médica':'Medical Clinic System',
+ 'Sistema web em Java para gerenciar pacientes, médicos e enfermeiros, agenda de consultas e folha de pagamento, com API REST em Javalin e dados salvos em SQLite. Desenvolvido na disciplina de Programação Orientada a Objetos do CEUB, aplicando classe abstrata, herança, polimorfismo, exceções personalizadas e padrão DAO.':'Java web system to manage patients, doctors and nurses, appointments and payroll, with a Javalin REST API and data stored in SQLite. Built for the Object-Oriented Programming course at CEUB, applying abstract classes, inheritance, polymorphism, custom exceptions and the DAO pattern.',
+ 'API REST':'REST API',
  'POO':'OOP','Herança':'Inheritance','Polimorfismo':'Polymorphism',
  'Documentário de viagem focado em narrativa e color grading.':'Travel documentary focused on storytelling and color grading.',
  'Edit rápida da viagem ao Peru':'Quick edit from the Peru trip','Segunda edit da viagem':'Second edit from the trip',
